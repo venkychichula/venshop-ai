@@ -1,0 +1,24 @@
+# Venshop AI architecture
+
+## Backend boundaries
+
+- `app/main.py`: ASGI entry point; imports the application and exposes `app`.
+- `app/app_factory.py`: constructs FastAPI and registers shared middleware and routers.
+- `app/api/router.py`: combines route modules; no business logic.
+- `app/api/routes/`: HTTP request/response handling only.
+- `app/core/`: settings and cross-cutting infrastructure.
+- `app/services/`: business workflows, retailer adapters, pricing, AI orchestration, and persistence (added as each capability is implemented).
+
+## Design rule
+
+Do not grow a single giant `main.py`. Each feature should have a focused module with clear inputs/outputs and tests. Route handlers should call services; services should not depend on FastAPI request objects.
+
+## Planned feature modules
+
+- `services/catalog/`: product normalization and matching.
+- `services/pricing/`: retailer price retrieval, provenance, and freshness.
+- `services/ai/`: model gateway and shopping-assistant orchestration.
+- `services/reviews/`: review ingestion and analysis.
+- `services/memory/`: user preferences and shopping history.
+- `integrations/retailers/`: retailer-specific API/adaptor implementations.
+- `db/`: database session, repositories, and migrations.
