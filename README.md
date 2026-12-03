@@ -23,14 +23,18 @@ docs/
 ```
 
 ## Backend quick start
-From the `backend/` directory:
+From the repository root:
 
 ```bash
 python -m venv .venv
 # Activate the virtual environment, then:
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
+cp .env.example backend/.env
+cd backend
 uvicorn app.main:app --reload
 ```
+
+Run the starter test from `backend/` with `pytest`.
 
 Health check: `GET http://127.0.0.1:8000/api/health`
 
