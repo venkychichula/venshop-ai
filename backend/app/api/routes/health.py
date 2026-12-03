@@ -2,9 +2,15 @@
 
 from fastapi import APIRouter
 
+from app.core.config import settings
+
 router = APIRouter()
 
 
 @router.get("/health", summary="Check API health")
 async def health_check() -> dict[str, str]:
-    return {"status": "ok", "service": "venshop-ai"}
+    return {
+        "status": "ok",
+        "service": "venshop-ai",
+        "version": settings.app_version,
+    }
