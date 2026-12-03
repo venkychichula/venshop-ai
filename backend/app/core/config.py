@@ -6,8 +6,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_name: str = "Venshop AI"
     app_version: str = "0.1.0"
-    api_prefix: str = "/api"
+    api_prefix: str = "/api/v1"
     environment: str = "development"
+    log_level: str = "INFO"
 
     model_config = SettingsConfigDict(
         env_file=".env",
