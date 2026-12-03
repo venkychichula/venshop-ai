@@ -35,7 +35,7 @@ cd backend
 uvicorn app.main:app --reload
 ```
 
-Run the starter tests from `backend/` with `pytest -q`.
+Run the starter tests from `backend/` with `python -m pytest -q`.
 
 Health check: `GET http://127.0.0.1:8000/api/v1/health`
 
